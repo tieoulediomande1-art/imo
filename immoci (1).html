@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ImmoCi — La plateforme N°1 de vente et location immobilière en Côte d'Ivoire. Trouvez votre bien à Abidjan, Yamoussoukro, Bouaké et partout en Côte d'Ivoire.">
+<meta name="keywords" content="immobilier côte d'ivoire, vente maison abidjan, location appartement abidjan, villa cocody, immobilier CI">
+<meta name="author" content="Issiaka Dev">
+<meta property="og:title" content="ImmoCi — Immobilier Côte d'Ivoire">
+<meta property="og:description" content="Vente et location de biens immobiliers en Côte d'Ivoire.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F97316">
+<title>ImmoCi — Vente &amp; Location Immobilière en Côte d'Ivoire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--or:#F97316;--ord:#EA580C;--orl:rgba(249,115,22,.12);--gr:#22c55e;--grb:rgba(34,197,94,.12);--d:#0D1117;--d2:#161B22;--d3:#21262D;--s:#1C2333;--s2:#232D3F;--b:rgba(255,255,255,.08);--b2:rgba(255,255,255,.14);--t:#F0F4FF;--tm:#7D8CA6;--ts:#A8B5C8;--r:14px;--rl:22px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--d);color:var(--t);min-height:100vh;overflow-x:hidden;font-size:15px;line-height:1.5}
+
+/* PAGES */
+.page{display:none;animation:fi .25s ease}.page.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:900;height:64px;background:rgba(13,17,23,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--b);display:flex;align-items:center;padding:0 24px;gap:12px}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;cursor:pointer;flex-shrink:0;user-select:none}.logo span{color:var(--or)}
+.topnav{display:flex;gap:4px;margin-left:20px;flex:1}
+.tnav{padding:7px 15px;border-radius:50px;background:none;border:none;color:var(--ts);font-size:.87rem;font-weight:500;cursor:pointer;transition:all .18s;white-space:nowrap;font-family:'DM Sans',sans-serif}
+.tnav:hover{background:var(--s);color:var(--t)}.tnav.on{background:var(--s2);color:var(--t);font-weight:600}
+.topbar-r{display:flex;gap:8px;margin-left:auto}
+.btn-admin{padding:8px 18px;border-radius:50px;background:var(--or);border:none;color:#fff;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-admin:hover{background:var(--ord);transform:translateY(-1px)}
+.hbg{display:none;background:none;border:none;color:var(--t);font-size:1.4rem;cursor:pointer;margin-left:auto;padding:4px}
+
+/* DRAWER MOBILE */
+.drawer{display:none;position:fixed;top:64px;left:0;right:0;bottom:0;z-index:800;background:var(--d2);padding:20px;flex-direction:column;gap:6px;border-top:1px solid var(--b)}
+.drawer.open{display:flex}
+.dnav{padding:13px 16px;border-radius:var(--r);background:none;border:none;color:var(--t);font-size:.97rem;font-weight:500;cursor:pointer;text-align:left;display:flex;align-items:center;gap:12px;transition:background .15s;font-family:'DM Sans',sans-serif}
+.dnav:hover{background:var(--s)}.dnav.on{background:var(--orl);color:var(--or)}
+.dsep{height:1px;background:var(--b);margin:6px 0}
+
+/* HERO */
+.hero{min-height:100vh;padding:100px 5% 60px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hglow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 800px 600px at 80% 40%,rgba(249,115,22,.1) 0%,transparent 60%),radial-gradient(ellipse 600px 400px at 5% 85%,rgba(34,197,94,.07) 0%,transparent 55%)}
+.hchip{display:inline-flex;align-items:center;gap:8px;background:var(--orl);border:1px solid rgba(249,115,22,.25);color:var(--or);padding:6px 16px;border-radius:50px;font-size:.78rem;font-weight:700;letter-spacing:.4px;margin-bottom:22px;width:fit-content}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5.5vw,4.8rem);font-weight:900;line-height:1.1;max-width:680px;margin-bottom:16px}
+.ac{color:var(--or)}
+.hsub{font-size:1.04rem;color:var(--ts);max-width:480px;line-height:1.75;margin-bottom:40px}
+
+/* SEARCH */
+.sbox{background:var(--s);border:1px solid var(--b2);border-radius:var(--rl);padding:8px;max-width:740px;box-shadow:0 12px 48px rgba(0,0,0,.5)}
+.srow{display:flex;align-items:center;flex-wrap:wrap}
+.sf{display:flex;flex-direction:column;flex:1;min-width:130px;padding:10px 14px}
+.sl{font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--tm);margin-bottom:4px}
+.si,.ss{background:none;border:none;color:var(--t);font-family:'DM Sans',sans-serif;font-size:.91rem;font-weight:500;outline:none;width:100%}
+.ss option{background:var(--d3)}
+.sep{width:1px;height:34px;background:var(--b2);flex-shrink:0}
+.sbtn{background:var(--or);color:#fff;border:none;padding:15px 26px;border-radius:12px;font-size:.93rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .2s;white-space:nowrap;flex-shrink:0;font-family:'DM Sans',sans-serif}
+.sbtn:hover{background:var(--ord);transform:scale(1.02)}
+.qls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.ql{padding:5px 13px;border-radius:50px;background:var(--d3);border:1px solid var(--b);color:var(--ts);font-size:.79rem;font-weight:500;cursor:pointer;transition:all .18s;font-family:'DM Sans',sans-serif}
+.ql:hover{border-color:var(--or);color:var(--or);background:var(--orl)}
+.hstats{display:flex;gap:36px;margin-top:40px;flex-wrap:wrap}
+.hst{display:flex;flex-direction:column}
+.hn{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700}
+.hl{font-size:.77rem;color:var(--tm);font-weight:500}
+
+/* SECTIONS */
+.sec{padding:68px 5%}
+.stag{font-size:.71rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--or);margin-bottom:8px}
+.stitle{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700}
+.ssub{color:var(--tm);margin-top:6px;font-size:.93rem}
+.shead{margin-bottom:36px}
+
+/* FILTRES */
+.ftabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;align-items:center}
+.ftab{padding:8px 18px;border-radius:50px;border:1px solid var(--b);background:none;color:var(--ts);font-size:.84rem;font-weight:500;cursor:pointer;transition:all .18s;font-family:'DM Sans',sans-serif}
+.ftab:hover{border-color:var(--b2);color:var(--t)}.ftab.on{background:var(--or);border-color:var(--or);color:#fff;font-weight:700}
+.rct{margin-left:auto;font-size:.81rem;color:var(--tm)}
+
+/* GRILLE */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.pcard{background:var(--s);border:1px solid var(--b);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pcard:hover{transform:translateY(-5px);box-shadow:0 16px 50px rgba(0,0,0,.5);border-color:rgba(249,115,22,.25)}
+.cimg{height:210px;position:relative;overflow:hidden;background:var(--d3);display:flex;align-items:center;justify-content:center}
+.cimg img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.cimg video{width:100%;height:100%;object-fit:cover}
+.pcard:hover .cimg img{transform:scale(1.05)}
+.cph{font-size:2.8rem;opacity:.22}
+.bt{position:absolute;top:11px;left:11px;padding:4px 11px;border-radius:50px;font-size:.69rem;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+.bv{background:var(--or);color:#fff}.bl{background:var(--gr);color:#fff}
+.cfav{position:absolute;top:11px;right:11px;width:32px;height:32px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:none;border-radius:50%;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s}
+.cfav:hover,.cfav.on{background:rgba(249,115,22,.8)}
+.cbody{padding:17px}
+.cpr{font-family:'Playfair Display',serif;font-size:1.28rem;font-weight:700;color:var(--or);margin-bottom:4px}
+.ctit{font-size:.94rem;font-weight:600;margin-bottom:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cloc{display:flex;align-items:center;gap:4px;font-size:.79rem;color:var(--tm);margin-bottom:13px}
+.cfts{display:flex;gap:13px;border-top:1px solid var(--b);padding-top:11px}
+.cf{display:flex;align-items:center;gap:4px;font-size:.78rem;color:var(--ts)}
+.empty{grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--tm)}
+.ei{font-size:3rem;margin-bottom:12px;opacity:.3}
+
+/* MODAL */
+.ov{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.ov.open{display:flex}
+.modal{background:var(--d2);border:1px solid var(--b2);border-radius:var(--rl);width:100%;max-width:820px;max-height:90vh;overflow-y:auto;animation:pi .28s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pi{from{opacity:0;transform:scale(.92) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mhero{height:320px;position:relative;overflow:hidden;background:var(--d3);border-radius:var(--rl) var(--rl) 0 0;display:flex;align-items:center;justify-content:center}
+.mhero img,.mhero video{width:100%;height:100%;object-fit:cover}
+.mph{font-size:5rem;opacity:.15}
+.mcl{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.6);border:none;color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.mcl:hover{background:var(--or)}
+.mbody{padding:26px 30px 30px}
+.mtgs{display:flex;gap:8px;margin-bottom:14px}
+.mtg{padding:4px 13px;border-radius:50px;font-size:.71rem;font-weight:700;text-transform:uppercase}
+.mtv{background:var(--orl);color:var(--or)}.mtl{background:var(--grb);color:var(--gr)}
+.mpr{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:700;color:var(--or);margin-bottom:5px}
+.mtit{font-size:1.35rem;font-weight:700;margin-bottom:5px}
+.mloc{color:var(--tm);margin-bottom:22px;font-size:.89rem}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:11px;margin-bottom:22px}
+.mi{background:var(--d3);border-radius:10px;padding:13px}
+.mil{font-size:.71rem;color:var(--tm);margin-bottom:3px}.miv{font-size:.93rem;font-weight:600}
+.mdesc{line-height:1.8;color:var(--ts);margin-bottom:22px;font-size:.91rem}
+.macts{display:flex;gap:10px}
+.bwa{flex:1;padding:14px;background:#25D366;border:none;border-radius:10px;color:#fff;font-size:.93rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .2s;font-family:'DM Sans',sans-serif}
+.bwa:hover{background:#1da851}
+.bcl{flex:1;padding:14px;background:var(--or);border:none;border-radius:10px;color:#fff;font-size:.93rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .2s;font-family:'DM Sans',sans-serif}
+.bcl:hover{background:var(--ord)}
+
+/* LOGIN */
+.lpage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 20px}
+.lcard{background:var(--s);border:1px solid var(--b2);border-radius:var(--rl);padding:44px 38px;width:100%;max-width:420px}
+.lico{text-align:center;font-size:2.2rem;margin-bottom:10px}
+.ltit{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;text-align:center;margin-bottom:5px}
+.lsub{text-align:center;color:var(--tm);font-size:.87rem;margin-bottom:28px}
+.fld{margin-bottom:16px}
+.fld label{display:block;font-size:.77rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--tm);margin-bottom:7px}
+.fld input,.fld select,.fld textarea{width:100%;background:var(--d3);border:1.5px solid var(--b);border-radius:10px;padding:13px 15px;color:var(--t);font-family:'DM Sans',sans-serif;font-size:.91rem;outline:none;transition:border-color .2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--or)}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--tm)}
+.fld select option{background:var(--d3)}
+.bbl{width:100%;padding:14px;background:var(--or);border:none;border-radius:10px;color:#fff;font-size:.97rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.bbl:hover{background:var(--ord);transform:translateY(-1px)}
+.hint{text-align:center;color:var(--tm);font-size:.79rem;margin-top:14px}
+.hint kbd{background:var(--d3);border:1px solid var(--b2);padding:2px 6px;border-radius:5px;font-family:monospace}
+.bback{background:none;border:none;color:var(--tm);cursor:pointer;font-size:.84rem;display:block;margin:16px auto 0;text-align:center;font-family:'DM Sans',sans-serif}
+.bback:hover{color:var(--t)}
+
+/* ADMIN */
+.awrap{display:flex;min-height:100vh;padding-top:64px}
+.sidebar{width:234px;flex-shrink:0;background:var(--d2);border-right:1px solid var(--b);padding:22px 12px;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;display:flex;flex-direction:column}
+.sbs{margin-bottom:24px}
+.sbl{font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--tm);padding:0 10px;margin-bottom:7px}
+.sbtn{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:none;border:none;color:var(--ts);font-size:.87rem;font-weight:500;cursor:pointer;transition:all .16s;text-align:left;font-family:'DM Sans',sans-serif}
+.sbtn:hover{background:var(--s);color:var(--t)}.sbtn.on{background:var(--orl);color:var(--or);font-weight:600}
+.sbtn .si{font-size:1rem;width:20px;text-align:center}
+.sbft{margin-top:auto;padding:12px 10px;font-size:.71rem;color:var(--tm);line-height:1.6;text-align:center;border-top:1px solid var(--b)}
+.amain{flex:1;padding:34px 36px;overflow-x:hidden}
+.atr{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:10px}
+.atr h1{font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:700}
+.strow{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-bottom:30px}
+.sc{background:var(--s);border:1px solid var(--b);border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
+.sc::after{content:attr(data-i);position:absolute;right:12px;top:12px;font-size:1.7rem;opacity:.18}
+.scl{font-size:.77rem;color:var(--tm);margin-bottom:5px}
+.scn{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:700;color:var(--or)}
+.tc{background:var(--s);border:1px solid var(--b);border-radius:var(--r);overflow:hidden}
+.th{padding:16px 20px;border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.tht{font-weight:600;font-size:.93rem}
+.badd{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:9px;background:var(--or);border:none;color:#fff;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.badd:hover{background:var(--ord)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{padding:10px 17px;text-align:left;font-size:.71rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--tm);border-bottom:1px solid var(--b)}
+td{padding:13px 17px;font-size:.85rem;border-bottom:1px solid rgba(255,255,255,.035);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.tth{width:48px;height:36px;border-radius:7px;overflow:hidden;background:var(--d3);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.tth img{width:100%;height:100%;object-fit:cover}
+.chip{display:inline-block;padding:3px 9px;border-radius:50px;font-size:.69rem;font-weight:700}
+.cv{background:var(--orl);color:var(--or)}.cl{background:var(--grb);color:var(--gr)}
+.ras{display:flex;gap:5px}
+.bed{padding:5px 11px;border-radius:7px;background:var(--s2);border:none;color:var(--t);font-size:.77rem;font-weight:600;cursor:pointer;transition:all .16s;font-family:'DM Sans',sans-serif}
+.bed:hover{background:var(--orl);color:var(--or)}
+.bdl{padding:5px 11px;border-radius:7px;background:rgba(239,68,68,.08);border:none;color:#f87171;font-size:.77rem;font-weight:600;cursor:pointer;transition:all .16s;font-family:'DM Sans',sans-serif}
+.bdl:hover{background:rgba(239,68,68,.18)}
+.atab{display:none}.atab.active{display:block}
+.fcard{background:var(--s);border:1px solid var(--b);border-radius:var(--r);padding:30px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.ff{grid-column:1/-1}
+.fst{grid-column:1/-1;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--or);margin:18px 0 4px;padding-bottom:9px;border-bottom:1px solid var(--b)}
+.ctr{display:flex;align-items:center;background:var(--d3);border:1.5px solid var(--b);border-radius:10px;overflow:hidden;width:fit-content}
+.cb{width:40px;height:44px;background:none;border:none;color:var(--t);font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;font-family:'DM Sans',sans-serif}
+.cb:hover{background:var(--s2)}
+.cs{width:1px;height:28px;background:var(--b)}
+.cv2{width:46px;text-align:center;font-size:.93rem;font-weight:600;color:var(--t);background:none;border:none;outline:none;font-family:'DM Sans',sans-serif}
+.uz{border:2px dashed var(--b2);border-radius:var(--r);padding:26px;text-align:center;cursor:pointer;background:var(--d3);transition:all .2s}
+.uz:hover{border-color:var(--or);background:var(--orl)}
+.uzi{font-size:1.8rem;margin-bottom:9px}
+.uzt{font-size:.87rem;color:var(--tm);line-height:1.6}.uzt strong{color:var(--or)}
+.thmbs{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.thmb{width:70px;height:52px;border-radius:8px;overflow:hidden;position:relative;background:var(--d3);border:1px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.thmb img,.thmb video{width:100%;height:100%;object-fit:cover}
+.trm{position:absolute;top:2px;right:2px;background:rgba(239,68,68,.85);border:none;color:#fff;width:15px;height:15px;border-radius:50%;cursor:pointer;font-size:.63rem;display:flex;align-items:center;justify-content:center}
+.fax{display:flex;gap:9px;margin-top:24px;padding-top:22px;border-top:1px solid var(--b)}
+.bcn{padding:12px 22px;border-radius:10px;background:var(--d3);border:none;color:var(--ts);font-size:.89rem;font-weight:600;cursor:pointer;transition:all .18s;font-family:'DM Sans',sans-serif}
+.bcn:hover{background:var(--s2);color:var(--t)}
+.bsv{flex:1;padding:12px;background:var(--or);border:none;border-radius:10px;color:#fff;font-size:.93rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.bsv:hover{background:var(--ord)}
+
+/* WHY */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.wcard{background:var(--s);border:1px solid var(--b);border-radius:var(--r);padding:24px;transition:border-color .2s}
+.wcard:hover{border-color:rgba(249,115,22,.3)}
+.wico{font-size:1.8rem;margin-bottom:12px}.wt{font-weight:700;margin-bottom:7px;font-size:.94rem}
+.ws{color:var(--tm);font-size:.84rem;line-height:1.7}
+
+/* FOOTER */
+footer{background:var(--d2);border-top:1px solid var(--b);padding:36px 5% 18px;text-align:center}
+.flo{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:900;margin-bottom:5px}.flo span{color:var(--or)}
+.fls{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:18px 0;font-size:.84rem}
+.fl{color:var(--tm);cursor:pointer;transition:color .2s}.fl:hover{color:var(--or)}
+.fcp{font-size:.77rem;color:var(--tm);padding-top:14px;border-top:1px solid var(--b)}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;z-index:9999;padding:11px 20px;background:#1a3a2a;border:1px solid #22c55e;border-radius:11px;color:var(--gr);font-size:.89rem;font-weight:600;display:flex;align-items:center;gap:7px;transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 4px 24px rgba(0,0,0,.4)}
+.toast.show{transform:translateY(0);opacity:1}.toast.err{background:#2a1a1a;border-color:#ef4444;color:#f87171}
+
+/* BTN PRIMARY */
+.bpr{padding:12px 28px;border-radius:50px;background:var(--or);border:none;color:#fff;font-size:.93rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .2s;margin:auto;font-family:'DM Sans',sans-serif}
+.bpr:hover{background:var(--ord);transform:translateY(-1px)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .topnav,.topbar-r{display:none}.hbg{display:block}
+  .sidebar{display:none}.amain{padding:20px 14px}
+  .fgrid{grid-template-columns:1fr}.ff,.fst{grid-column:1}
+  .mbody{padding:18px}.macts{flex-direction:column}
+  .srow{flex-direction:column}.sep{display:none}
+  .sbtn{width:100%;justify-content:center}
+}
+@media(max-width:600px){
+  .hero{padding:88px 5% 48px}.hstats{gap:22px}
+  .hero h1{font-size:2.1rem}.lcard{padding:30px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="topbar">
+  <div class="logo" onclick="gP('home')">Immo<span>CI</span></div>
+  <div class="topnav">
+    <button class="tnav on" id="tn-h" onclick="gP('home',this)">🏠 Accueil</button>
+    <button class="tnav" id="tn-v"   onclick="gP('listings',this);aF('vente')">🏷️ Vente</button>
+    <button class="tnav" id="tn-l"   onclick="gP('listings',this);aF('location')">🔑 Location</button>
+    <button class="tnav" id="tn-a"   onclick="gP('listings',this);aF('all')">📋 Toutes les annonces</button>
+  </div>
+  <div class="topbar-r">
+    <button class="btn-admin" onclick="gP('admin-login')">⚙️ Admin</button>
+  </div>
+  <button class="hbg" id="hbg" onclick="tD()">☰</button>
+</nav>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <button class="dnav on" onclick="gP('home');cD()">🏠 Accueil</button>
+  <button class="dnav" onclick="gP('listings');aF('vente');cD()">🏷️ Vente</button>
+  <button class="dnav" onclick="gP('listings');aF('location');cD()">🔑 Location</button>
+  <button class="dnav" onclick="gP('listings');aF('all');cD()">📋 Toutes les annonces</button>
+  <div class="dsep"></div>
+  <button class="dnav" onclick="gP('admin-login');cD()">⚙️ Espace Admin</button>
+</div>
+
+<!-- PAGE ACCUEIL -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hglow"></div>
+    <div style="position:relative;z-index:1">
+      <div class="hchip">🇨🇮 N°1 de l'immobilier en Côte d'Ivoire</div>
+      <h1>Trouvez votre<br><span class="ac">maison idéale</span><br>en Côte d'Ivoire</h1>
+      <p class="hsub">Des milliers d'annonces de vente et location à Abidjan, Yamoussoukro, Bouaké et partout dans le pays.</p>
+
+      <div class="sbox">
+        <div class="srow">
+          <div class="sf">
+            <span class="sl">Je cherche à</span>
+            <select class="ss" id="sh-t">
+              <option value="">Acheter ou louer</option>
+              <option value="vente">🏷️ Acheter</option>
+              <option value="location">🔑 Louer</option>
+            </select>
+          </div>
+          <div class="sep"></div>
+          <div class="sf">
+            <span class="sl">Dans la ville</span>
+            <select class="ss" id="sh-v">
+              <option value="">Toutes les villes</option>
+              <option value="abidjan">Abidjan</option>
+              <option value="yamoussoukro">Yamoussoukro</option>
+              <option value="bouake">Bouaké</option>
+              <option value="san-pedro">San-Pédro</option>
+              <option value="korhogo">Korhogo</option>
+              <option value="daloa">Daloa</option>
+              <option value="man">Man</option>
+            </select>
+          </div>
+          <div class="sep"></div>
+          <div class="sf" style="flex:2">
+            <span class="sl">Mots-clés</span>
+            <input class="si" id="sh-q" placeholder="Villa, appartement, duplex..." onkeydown="if(event.key==='Enter')dS()">
+          </div>
+          <button class="sbtn" onclick="dS()">🔍 Rechercher</button>
+        </div>
+      </div>
+
+      <div class="qls">
+        <span style="font-size:.77rem;color:var(--tm)">Populaire :</span>
+        <button class="ql" onclick="qS('villa abidjan')">Villa Abidjan</button>
+        <button class="ql" onclick="qS('appartement plateau')">Appart. Plateau</button>
+        <button class="ql" onclick="qS('yopougon')">Yopougon</button>
+        <button class="ql" onclick="qS('yamoussoukro')">Yamoussoukro</button>
+      </div>
+
+      <div class="hstats">
+        <div class="hst"><span class="hn" id="s-t">0</span><span class="hl">Annonces</span></div>
+        <div class="hst"><span class="hn" id="s-v">0</span><span class="hl">À vendre</span></div>
+        <div class="hst"><span class="hn" id="s-l">0</span><span class="hl">À louer</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--d2)">
+    <div class="shead">
+      <div class="stag">✨ À la une</div>
+      <h2 class="stitle">Annonces récentes</h2>
+      <p class="ssub">Les derniers biens disponibles</p>
+    </div>
+    <div class="grid" id="home-grid"></div>
+    <div style="text-align:center;margin-top:32px">
+      <button class="bpr" onclick="gP('listings');aF('all')">Voir toutes les annonces →</button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="shead">
+      <div class="stag">Pourquoi ImmoCi</div>
+      <h2 class="stitle">Votre allié immobilier ivoirien</h2>
+    </div>
+    <div class="wgrid">
+      <div class="wcard"><div class="wico">✅</div><div class="wt">Annonces vérifiées</div><div class="ws">Chaque offre est contrôlée avant publication. Zéro arnaque, 100% fiable.</div></div>
+      <div class="wcard"><div class="wico">📸</div><div class="wt">Photos &amp; Vidéos HD</div><div class="ws">Galeries photos et vidéos de qualité professionnelle pour chaque bien.</div></div>
+      <div class="wcard"><div class="wico">💬</div><div class="wt">Contact direct WhatsApp</div><div class="ws">Contactez les propriétaires en 1 clic sur WhatsApp, sans intermédiaire.</div></div>
+      <div class="wcard"><div class="wico">🇨🇮</div><div class="wt">100% Côte d'Ivoire</div><div class="ws">Conçu pour le marché ivoirien, de Abidjan à Korhogo.</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="flo">Immo<span>CI</span></div>
+    <p style="color:var(--tm);font-size:.87rem">L'immobilier made in Côte d'Ivoire 🇨🇮</p>
+    <div class="fls">
+      <span class="fl" onclick="gP('home')">Accueil</span>
+      <span class="fl" onclick="gP('listings');aF('vente')">Vente</span>
+      <span class="fl" onclick="gP('listings');aF('location')">Location</span>
+      <span class="fl">Contact</span>
+    </div>
+    <p class="fcp">© 2024 ImmoCi — by Issiaka Dev, tous droits réservés</p>
+  </footer>
+</div>
+
+<!-- PAGE ANNONCES -->
+<div id="page-listings" class="page">
+  <section class="sec" style="padding-top:88px">
+    <div class="shead">
+      <div class="stag">📋 Catalogue</div>
+      <h2 class="stitle">Toutes les annonces</h2>
+    </div>
+    <div class="ftabs" id="ftabs">
+      <button class="ftab on" onclick="aF('all');sT(this)">Tout voir</button>
+      <button class="ftab" onclick="aF('vente');sT(this)">🏷️ Vente</button>
+      <button class="ftab" onclick="aF('location');sT(this)">🔑 Location</button>
+      <button class="ftab" onclick="aF('abidjan');sT(this)">📍 Abidjan</button>
+      <button class="ftab" onclick="aF('yamoussoukro');sT(this)">📍 Yamoussoukro</button>
+      <button class="ftab" onclick="aF('bouake');sT(this)">📍 Bouaké</button>
+      <span class="rct" id="rct"></span>
+    </div>
+    <div class="grid" id="list-grid"></div>
+  </section>
+  <footer>
+    <div class="flo">Immo<span>CI</span></div>
+    <p class="fcp">© 2024 ImmoCi — by Issiaka Dev, tous droits réservés</p>
+  </footer>
+</div>
+
+<!-- PAGE LOGIN ADMIN -->
+<div id="page-admin-login" class="page">
+  <div class="lpage">
+    <div class="lcard">
+      <div class="lico">🏛️</div>
+      <h2 class="ltit">Espace Admin</h2>
+      <p class="lsub">Connectez-vous pour gérer les annonces.</p>
+      <div class="fld">
+        <label>Identifiant</label>
+        <input type="text" id="li-u" placeholder="Votre identifiant" onkeydown="if(event.key==='Enter')dL()">
+      </div>
+      <div class="fld">
+        <label>Mot de passe</label>
+        <input type="password" id="li-p" placeholder="••••••••" onkeydown="if(event.key==='Enter')dL()">
+      </div>
+      <button class="bbl" onclick="dL()">Se connecter →</button>
+      <p class="hint">Démo : <kbd>admin</kbd> / <kbd>immoci2024</kbd></p>
+      <button class="bback" onclick="gP('home')">← Retour au site</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE ADMIN -->
+<div id="page-admin" class="page">
+  <div class="awrap">
+    <aside class="sidebar">
+      <div class="sbs">
+        <div class="sbl">Menu</div>
+        <button class="sbtn on" id="sb-d" onclick="sTab('dashboard',this)"><span class="si">📊</span> Tableau de bord</button>
+        <button class="sbtn" id="sb-p" onclick="sTab('properties',this)"><span class="si">🏠</span> Annonces</button>
+        <button class="sbtn" id="sb-a" onclick="stA()"><span class="si">➕</span> Ajouter une annonce</button>
+      </div>
+      <div class="sbs">
+        <div class="sbl">Compte</div>
+        <button class="sbtn" onclick="gP('home')"><span class="si">🚪</span> Déconnexion</button>
+        <button class="sbtn" onclick="gP('home')"><span class="si">🌐</span> Voir le site</button>
+      </div>
+      <div class="sbft">ImmoCi Admin<br>by Issiaka Dev<br>Tous droits réservés</div>
+    </aside>
+
+    <main class="amain">
+      <!-- DASHBOARD -->
+      <div class="atab active" id="tab-dashboard">
+        <div class="atr"><h1>Tableau de bord</h1><button class="badd" onclick="stA()">➕ Nouvelle annonce</button></div>
+        <div class="strow">
+          <div class="sc" data-i="🏠"><div class="scl">Total annonces</div><div class="scn" id="ds-t">0</div></div>
+          <div class="sc" data-i="🏷️"><div class="scl">À vendre</div><div class="scn" id="ds-v">0</div></div>
+          <div class="sc" data-i="🔑"><div class="scl">À louer</div><div class="scn" id="ds-l">0</div></div>
+          <div class="sc" data-i="📍"><div class="scl">Villes</div><div class="scn" id="ds-c">0</div></div>
+        </div>
+        <div class="tc">
+          <div class="th"><span class="tht">Dernières annonces</span><button class="badd" onclick="sTab('properties',document.getElementById('sb-p'))">Voir tout →</button></div>
+          <div class="tw"><table><thead><tr><th>Bien</th><th>Titre</th><th>Type</th><th>Ville</th><th>Prix</th></tr></thead><tbody id="dash-tbl"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- ANNONCES -->
+      <div class="atab" id="tab-properties">
+        <div class="atr"><h1>Annonces <span id="pc" style="font-size:1rem;color:var(--tm);font-family:'DM Sans'"></span></h1><button class="badd" onclick="stA()">➕ Nouvelle annonce</button></div>
+        <div class="tc"><div class="tw"><table><thead><tr><th>Image</th><th>Titre</th><th>Type</th><th>Ville</th><th>Prix (FCFA)</th><th>Actions</th></tr></thead><tbody id="props-tbl"></tbody></table></div></div>
+      </div>
+
+      <!-- FORMULAIRE -->
+      <div class="atab" id="tab-form">
+        <div class="atr"><h1 id="fh">Nouvelle annonce</h1></div>
+        <div class="fcard">
+          <input type="hidden" id="f-id">
+          <div class="fgrid">
+            <div class="fst">📝 Informations de base</div>
+            <div class="fld ff"><label>Titre *</label><input type="text" id="f-ti" placeholder="Ex: Villa moderne 4 chambres à Cocody"></div>
+            <div class="fld"><label>Type *</label><select id="f-ty"><option value="vente">🏷️ Vente</option><option value="location">🔑 Location</option></select></div>
+            <div class="fld"><label>Prix (FCFA) *</label><input type="text" id="f-pr" placeholder="Ex: 45 000 000"></div>
+            <div class="fst">📍 Localisation</div>
+            <div class="fld"><label>Ville *</label>
+              <select id="f-vi">
+                <option value="abidjan">Abidjan</option><option value="yamoussoukro">Yamoussoukro</option>
+                <option value="bouake">Bouaké</option><option value="san-pedro">San-Pédro</option>
+                <option value="korhogo">Korhogo</option><option value="daloa">Daloa</option>
+                <option value="man">Man</option><option value="autre">Autre</option>
+              </select>
+            </div>
+            <div class="fld"><label>Quartier / Zone</label><input type="text" id="f-qr" placeholder="Ex: Cocody Riviera, Zone 4..."></div>
+            <div class="fst">🏗️ Caractéristiques</div>
+            <div class="fld"><label>Superficie (m²)</label><input type="text" id="f-su" placeholder="Ex: 150"></div>
+            <div class="fld"><label>Contact (téléphone)</label><input type="text" id="f-co" placeholder="+225 07 XX XX XX XX"></div>
+            <div class="fld"><label>Chambres</label>
+              <div class="ctr"><button class="cb" onclick="ct('f-ch',-1)">−</button><div class="cs"></div><input type="number" class="cv2" id="f-ch" value="3" min="0" max="20"><div class="cs"></div><button class="cb" onclick="ct('f-ch',1)">+</button></div>
+            </div>
+            <div class="fld"><label>Salles de bain</label>
+              <div class="ctr"><button class="cb" onclick="ct('f-sb',-1)">−</button><div class="cs"></div><input type="number" class="cv2" id="f-sb" value="2" min="0" max="20"><div class="cs"></div><button class="cb" onclick="ct('f-sb',1)">+</button></div>
+            </div>
+            <div class="fld ff"><label>Description</label><textarea id="f-de" rows="4" placeholder="Décrivez le bien : état, équipements, environnement..."></textarea></div>
+            <div class="fst">📸 Photos &amp; Vidéos</div>
+            <div class="fld ff">
+              <div class="uz" onclick="document.getElementById('f-fi').click()">
+                <div class="uzi">📁</div>
+                <div class="uzt"><strong>Cliquez pour ajouter des photos / vidéos</strong><br><span style="font-size:.8rem">JPG, PNG, MP4, MOV acceptés</span></div>
+                <input type="file" id="f-fi" multiple accept="image/*,video/*" style="display:none" onchange="uF(event)">
+              </div>
+              <div class="thmbs" id="thmbs"></div>
+            </div>
+          </div>
+          <div class="fax">
+            <button class="bcn" onclick="sTab('properties',document.getElementById('sb-p'))">Annuler</button>
+            <button class="bsv" onclick="svP()">💾 Enregistrer l'annonce</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL DETAIL -->
+<div class="ov" id="ov" onclick="if(event.target===this)cOv()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mhero" id="mhero"><button class="mcl" onclick="cOv()">✕</button><div class="mph">🏠</div></div>
+    <div class="mbody">
+      <div class="mtgs" id="mtgs"></div>
+      <div class="mpr" id="mpr"></div>
+      <div class="mtit" id="mtit"></div>
+      <div class="mloc" id="mloc"></div>
+      <div class="mgrid" id="mgrid"></div>
+      <p class="mdesc" id="mdesc"></p>
+      <div class="macts">
+        <button class="bwa" onclick="dWA()">💬 WhatsApp</button>
+        <button class="bcl" onclick="dCl()">📞 Appeler</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+let props=[],fM=[],cur=null;
+
+const SEED=[
+  {id:1,ti:"Villa moderne 5 chambres à Cocody",ty:"vente",vi:"abidjan",qr:"Cocody Riviera",pr:"150000000",su:"350",ch:5,sb:3,de:"Magnifique villa dans le quartier prisé de Cocody Riviera. Grand salon, cuisine équipée, piscine et jardin arborisé. Idéale pour grande famille.",co:"+225 07 07 07 07 07",me:[],cr:Date.now()},
+  {id:2,ti:"Appartement 3 pièces au Plateau",ty:"location",vi:"abidjan",qr:"Plateau Centre",pr:"250000 / mois",su:"85",ch:2,sb:1,de:"Appartement lumineux au cœur du Plateau. Sécurisé 24h/24. Idéal cadres et professionnels.",co:"+225 05 05 05 05 05",me:[],cr:Date.now()-86400000},
+  {id:3,ti:"Duplex standing à Yopougon Selmer",ty:"vente",vi:"abidjan",qr:"Yopougon Selmer",pr:"65000000",su:"180",ch:4,sb:2,de:"Duplex avec finitions haut de gamme, cuisine américaine, terrasse et parking sécurisé.",co:"+225 01 01 01 01 01",me:[],cr:Date.now()-172800000},
+  {id:4,ti:"Villa face à la Basilique",ty:"location",vi:"yamoussoukro",qr:"Centre-ville",pr:"180000 / mois",su:"200",ch:3,sb:2,de:"Villa spacieuse avec grande cour, face à la Basilique Notre-Dame de la Paix. Calme absolu.",co:"+225 09 09 09 09 09",me:[],cr:Date.now()-259200000},
+  {id:5,ti:"Maison 4 chambres à Bouaké",ty:"vente",vi:"bouake",qr:"Air France",pr:"35000000",su:"140",ch:4,sb:2,de:"Belle maison avec cour clôturée, eau courante. Quartier résidentiel calme.",co:"+225 08 08 08 08 08",me:[],cr:Date.now()-345600000},
+  {id:6,ti:"Studio meublé Zone 4 Marcory",ty:"location",vi:"abidjan",qr:"Marcory Zone 4",pr:"120000 / mois",su:"35",ch:1,sb:1,de:"Studio entièrement meublé, climatisé, eau et électricité incluses. Fibre optique.",co:"+225 06 06 06 06 06",me:[],cr:Date.now()-432000000}
+];
+
+function ld(){try{const r=localStorage.getItem('ici4');if(r)props=JSON.parse(r);else{props=SEED;sv();}}catch(e){props=SEED;}}
+function sv(){try{localStorage.setItem('ici4',JSON.stringify(props));}catch(e){}}
+
+function gP(p,el){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  window.scrollTo(0,0);
+  document.querySelectorAll('.tnav').forEach(b=>b.classList.remove('on'));
+  if(el)el.classList.add('on');
+  else if(p==='home')document.getElementById('tn-h')?.classList.add('on');
+  if(p==='home'){rH();uS();}
+  if(p==='listings')rL(props);
+  if(p==='admin'){rD();rT();}
+}
+
+function tD(){const d=document.getElementById('drawer'),b=document.getElementById('hbg'),o=d.classList.toggle('open');b.textContent=o?'✕':'☰';}
+function cD(){document.getElementById('drawer').classList.remove('open');document.getElementById('hbg').textContent='☰';}
+
+function rH(){rC([...props].sort((a,b)=>b.cr-a.cr).slice(0,6),'home-grid');}
+function rL(list){
+  rC(list,'list-grid');
+  const r=document.getElementById('rct');
+  if(r)r.textContent=list.length+' résultat'+(list.length!==1?'s':'');
+}
+
+function rC(list,id){
+  const el=document.getElementById(id);if(!el)return;
+  if(!list.length){el.innerHTML='<div class="empty"><div class="ei">🏚️</div><p>Aucune annonce disponible.</p></div>';return;}
+  el.innerHTML=list.map((p,i)=>{
+    const img=p.me?.find(m=>m.t==='image'),vid=p.me?.find(m=>m.t==='video');
+    const mh=img?`<img src="${img.d}" alt="${p.ti}" loading="lazy">`:vid?`<video src="${vid.d}" muted loop>`:`<div class="cph">🏠</div>`;
+    return`<article class="pcard" onclick="oD(${p.id})" style="animation-delay:${i*.06}s">
+      <div class="cimg">${mh}<span class="bt ${p.ty==='vente'?'bv':'bl'}">${p.ty==='vente'?'🏷️ Vente':'🔑 Location'}</span>
+      <button class="cfav" onclick="event.stopPropagation();fv(this)">♡</button></div>
+      <div class="cbody">
+        <div class="cpr">${fmt(p.pr)} FCFA</div>
+        <div class="ctit">${p.ti}</div>
+        <div class="cloc">📍 ${p.qr}, ${cp(p.vi)}</div>
+        <div class="cfts"><span class="cf">🛏 ${p.ch} ch.</span><span class="cf">🚿 ${p.sb} sdb</span><span class="cf">📐 ${p.su} m²</span></div>
+      </div></article>`;
+  }).join('');
+}
+
+function fv(b){b.classList.toggle('on');b.textContent=b.classList.contains('on')?'♥':'♡';}
+
+function aF(f){
+  let list=[...props];
+  if(f==='vente')list=list.filter(p=>p.ty==='vente');
+  else if(f==='location')list=list.filter(p=>p.ty==='location');
+  else if(f&&f!=='all')list=list.filter(p=>p.vi===f||p.qr.toLowerCase().includes(f));
+  rL(list);
+}
+
+function sT(b){document.querySelectorAll('.ftab').forEach(x=>x.classList.remove('on'));b.classList.add('on');}
+
+function dS(){
+  const t=document.getElementById('sh-t').value,v=document.getElementById('sh-v').value,q=document.getElementById('sh-q').value.toLowerCase().trim();
+  let list=[...props];
+  if(t)list=list.filter(p=>p.ty===t);
+  if(v)list=list.filter(p=>p.vi===v);
+  if(q)list=list.filter(p=>p.ti.toLowerCase().includes(q)||p.qr.toLowerCase().includes(q)||p.de.toLowerCase().includes(q)||p.vi.toLowerCase().includes(q));
+  gP('listings');setTimeout(()=>rL(list),50);
+}
+
+function qS(q){document.getElementById('sh-q').value=q;dS();}
+
+function uS(){
+  document.getElementById('s-t').textContent=props.length;
+  document.getElementById('s-v').textContent=props.filter(p=>p.ty==='vente').length;
+  document.getElementById('s-l').textContent=props.filter(p=>p.ty==='location').length;
+}
+
+function oD(id){
+  const p=props.find(x=>x.id===id);if(!p)return;cur=p;
+  const img=p.me?.find(m=>m.t==='image'),vid=p.me?.find(m=>m.t==='video');
+  let mh=`<div class="mph">🏠</div>`;
+  if(img)mh=`<img src="${img.d}" alt="${p.ti}">`;
+  else if(vid)mh=`<video src="${vid.d}" controls autoplay muted></video>`;
+  document.getElementById('mhero').innerHTML=`<button class="mcl" onclick="cOv()">✕</button>${mh}`;
+  document.getElementById('mtgs').innerHTML=`<span class="mtg ${p.ty==='vente'?'mtv':'mtl'}">${p.ty==='vente'?'🏷️ Vente':'🔑 Location'}</span><span class="mtg" style="background:var(--s2);color:var(--ts)">📍 ${cp(p.vi)}</span>`;
+  document.getElementById('mpr').textContent=fmt(p.pr)+' FCFA';
+  document.getElementById('mtit').textContent=p.ti;
+  document.getElementById('mloc').textContent='📍 '+p.qr+', '+cp(p.vi);
+  document.getElementById('mdesc').textContent=p.de||'Aucune description disponible.';
+  document.getElementById('mgrid').innerHTML=`<div class="mi"><div class="mil">Chambres</div><div class="miv">🛏 ${p.ch}</div></div><div class="mi"><div class="mil">Salles de bain</div><div class="miv">🚿 ${p.sb}</div></div><div class="mi"><div class="mil">Superficie</div><div class="miv">📐 ${p.su} m²</div></div><div class="mi"><div class="mil">Contact</div><div class="miv">📞 ${p.co||'N/A'}</div></div>`;
+  document.getElementById('ov').classList.add('open');
+}
+
+function cOv(){document.getElementById('ov').classList.remove('open');}
+
+function dWA(){
+  if(!cur)return;
+  const n=(cur.co||'').replace(/[^\d+]/g,'');
+  window.open(`https://wa.me/${n}?text=${encodeURIComponent('Bonjour, je suis intéressé(e) par votre annonce sur ImmoCi : "'+cur.ti+'". Est-ce disponible ?')}`,'_blank');
+}
+
+function dCl(){
+  if(!cur?.co){toast('❌ Aucun numéro disponible.',1);return;}
+  window.location.href='tel:'+cur.co.replace(/\s/g,'');
+}
+
+function dL(){
+  if(document.getElementById('li-u').value.trim()==='admin'&&document.getElementById('li-p').value==='immoci2024'){
+    gP('admin');sTab('dashboard',document.getElementById('sb-d'));
+  }else toast('❌ Identifiants incorrects !',1);
+}
+
+function sTab(t,sb){
+  document.querySelectorAll('.atab').forEach(x=>x.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  document.querySelectorAll('.sbtn').forEach(b=>b.classList.remove('on'));
+  if(sb)sb.classList.add('on');
+  if(t==='dashboard')rD();
+  if(t==='properties')rT();
+}
+
+function rD(){
+  const v=props.filter(p=>p.ty==='vente').length,l=props.filter(p=>p.ty==='location').length;
+  document.getElementById('ds-t').textContent=props.length;
+  document.getElementById('ds-v').textContent=v;
+  document.getElementById('ds-l').textContent=l;
+  document.getElementById('ds-c').textContent=new Set(props.map(p=>p.vi)).size;
+  const last=[...props].sort((a,b)=>b.cr-a.cr).slice(0,5);
+  document.getElementById('dash-tbl').innerHTML=last.map(p=>`<tr><td>${th(p)}</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.ti}</td><td><span class="chip ${p.ty==='vente'?'cv':'cl'}">${p.ty==='vente'?'Vente':'Location'}</span></td><td>${cp(p.vi)}</td><td style="color:var(--or);font-weight:600">${fmt(p.pr)}</td></tr>`).join('');
+}
+
+function rT(){
+  const pc=document.getElementById('pc');
+  if(pc)pc.textContent='— '+props.length+' annonce'+(props.length!==1?'s':'');
+  const tb=document.getElementById('props-tbl');
+  if(!props.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--tm)">Aucune annonce. Cliquez sur "+ Nouvelle annonce".</td></tr>';return;}
+  tb.innerHTML=props.map(p=>`<tr><td>${th(p)}</td><td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.ti}</td><td><span class="chip ${p.ty==='vente'?'cv':'cl'}">${p.ty==='vente'?'Vente':'Location'}</span></td><td>${cp(p.vi)}</td><td style="color:var(--or);font-weight:600">${fmt(p.pr)}</td><td><div class="ras"><button class="bed" onclick="eP(${p.id})">✏️ Modifier</button><button class="bdl" onclick="dP(${p.id})">🗑️</button></div></td></tr>`).join('');
+}
+
+function th(p){const i=p.me?.find(m=>m.t==='image');return i?`<div class="tth"><img src="${i.d}" alt=""></div>`:`<div class="tth">🏠</div>`;}
+
+function stA(){
+  document.getElementById('fh').textContent='Nouvelle annonce';
+  document.getElementById('f-id').value='';
+  ['f-ti','f-pr','f-qr','f-su','f-de','f-co'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('f-ty').value='vente';
+  document.getElementById('f-vi').value='abidjan';
+  document.getElementById('f-ch').value=3;
+  document.getElementById('f-sb').value=2;
+  fM=[];rTh();
+  sTab('form',document.getElementById('sb-a'));
+}
+
+function eP(id){
+  const p=props.find(x=>x.id===id);if(!p)return;
+  document.getElementById('fh').textContent="Modifier l'annonce";
+  document.getElementById('f-id').value=id;
+  document.getElementById('f-ti').value=p.ti;
+  document.getElementById('f-ty').value=p.ty;
+  document.getElementById('f-vi').value=p.vi;
+  document.getElementById('f-qr').value=p.qr;
+  document.getElementById('f-pr').value=p.pr;
+  document.getElementById('f-su').value=p.su;
+  document.getElementById('f-ch').value=p.ch;
+  document.getElementById('f-sb').value=p.sb;
+  document.getElementById('f-de').value=p.de;
+  document.getElementById('f-co').value=p.co||'';
+  fM=p.me?[...p.me]:[];rTh();
+  sTab('form',document.getElementById('sb-a'));
+}
+
+function ct(id,d){const e=document.getElementById(id);e.value=Math.max(0,Math.min(20,(parseInt(e.value)||0)+d));}
+
+function uF(e){
+  Array.from(e.target.files).forEach(f=>{
+    const r=new FileReader();
+    r.onload=ev=>{fM.push({t:f.type.startsWith('video/')?'video':'image',n:f.name,d:ev.target.result});rTh();};
+    r.readAsDataURL(f);
+  });
+}
+
+function rTh(){
+  document.getElementById('thmbs').innerHTML=fM.map((m,i)=>`<div class="thmb">${m.t==='image'?`<img src="${m.d}" alt="">`:`<video src="${m.d}"></video>`}<button class="trm" onclick="rmM(${i})">×</button></div>`).join('');
+}
+
+function rmM(i){fM.splice(i,1);rTh();}
+
+function svP(){
+  const ti=document.getElementById('f-ti').value.trim(),pr=document.getElementById('f-pr').value.trim();
+  if(!ti||!pr){toast('⚠️ Titre et prix sont obligatoires.',1);return;}
+  const eid=document.getElementById('f-id').value;
+  const obj={
+    id:eid?parseInt(eid):Date.now(),ti,pr,
+    ty:document.getElementById('f-ty').value,
+    vi:document.getElementById('f-vi').value,
+    qr:document.getElementById('f-qr').value.trim()||cp(document.getElementById('f-vi').value),
+    su:document.getElementById('f-su').value.trim()||'0',
+    ch:parseInt(document.getElementById('f-ch').value)||0,
+    sb:parseInt(document.getElementById('f-sb').value)||0,
+    de:document.getElementById('f-de').value.trim(),
+    co:document.getElementById('f-co').value.trim(),
+    me:fM.length?[...fM]:(eid?(props.find(p=>p.id==eid)?.me||[]):[]),
+    cr:eid?(props.find(p=>p.id==eid)?.cr||Date.now()):Date.now()
+  };
+  if(eid){const i=props.findIndex(p=>p.id===parseInt(eid));if(i>-1)props[i]=obj;else props.unshift(obj);}
+  else props.unshift(obj);
+  sv();toast('✅ Annonce enregistrée !');
+  sTab('properties',document.getElementById('sb-p'));rT();rD();
+}
+
+function dP(id){
+  if(!confirm('Supprimer cette annonce définitivement ?'))return;
+  props=props.filter(p=>p.id!==id);sv();rT();rD();toast('🗑️ Annonce supprimée.');
+}
+
+function cp(s){return s?s.charAt(0).toUpperCase()+s.slice(1).replace(/-/g,' '):s;}
+
+function fmt(p){
+  if(!p)return'';
+  if(String(p).includes('/'))return p;
+  const n=parseInt(String(p).replace(/[^\d]/g,''));
+  return isNaN(n)?p:n.toLocaleString('fr-FR');
+}
+
+function toast(msg,err=0){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast'+(err?' err':'');t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{ld();rH();uS();});
+</script>
+</body>
+</html>
